@@ -94,7 +94,9 @@ cd acorn-lab
 ### Install frontend dependencies
 
 ```bash
-npm install
+cd frontend
+npm ci
+cd ..
 ```
 
 ### Install backend dependencies
@@ -146,10 +148,10 @@ psql -U postgres -d YOUR_DATABASE_NAME -f backend/db/schema.sql
 ### Configure frontend environment variables
 
 ```bash
-cp .env.example .env
+cp frontend/.env.example frontend/.env
 ```
 
-Update `.env`:
+Update `frontend/.env`:
 
 ```env
 VITE_API_URL=http://localhost:5000
@@ -158,9 +160,10 @@ VITE_GOOGLE_CLIENT_ID=YOUR_GOOGLE_CLIENT_ID
 
 ### Run the application
 
-Start the frontend from the project root:
+Start the frontend:
 
 ```bash
+cd frontend
 npm run dev
 ```
 
