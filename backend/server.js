@@ -20,4 +20,11 @@ app.use(uploadAvatarRouter);
 
 app.use(errorHandler);
 
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Acorn Lab API is running"
+  });
+});
+
 export default app;
