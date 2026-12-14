@@ -10,10 +10,7 @@ const app = express();
 
 app.use(
   cors({
-    origin: [
-      "https://acorn-lab-frontend-git-main-anapplebeing-5578.vercel.app",
-      "https://acorn-lab-frontend-nund6h2c1-anapplebeing-5578.vercel.app",
-    ],
+    origin:"https://acorn-lab-frontend.vercel.app",
     credentials: true,
   }),
 );
