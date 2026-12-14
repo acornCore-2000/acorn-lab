@@ -1,7 +1,7 @@
 import { Router } from "express";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { myDB } from "../app.js";
+import { myDB } from "../expressApp.js";
 import { OAuth2Client } from "google-auth-library";
 import { randomInt, randomUUID } from "crypto";
 import { rateLimiter } from "../middleware/rateLimiter.js";

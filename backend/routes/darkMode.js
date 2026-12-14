@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { myDB } from "../app.js";
+import { myDB } from "../expressApp.js";
 import { checkAuth } from "./auth.js";
 
 const router = Router();

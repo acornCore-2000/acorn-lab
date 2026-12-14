@@ -3,7 +3,7 @@ import multer from "multer";
 import crypto from "crypto";
 import { PutObjectCommand, DeleteObjectCommand } from "@aws-sdk/client-s3";
 import s3 from "../utils/s3.js";
-import { myDB } from "../app.js";
+import { myDB } from "../expressApp.js";
 import { checkAuth } from "./auth.js";
 import { rateLimiter } from "../middleware/rateLimiter.js";
 

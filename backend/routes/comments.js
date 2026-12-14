@@ -1,5 +1,5 @@
 import Router from "express";
-import { myDB } from "../app.js";
+import { myDB } from "../expressApp.js";
 import { checkAuth } from "./auth.js";
 import { getIO } from "../socket/index.js";
 import { rateLimiter } from "../middleware/rateLimiter.js";
