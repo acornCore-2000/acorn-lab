@@ -1,7 +1,8 @@
 
-import errorHandler from "./middleware/errorHandler.js";
+import express from "express";
 import { app } from "./app.js";
 
+import errorHandler from "./middleware/errorHandler.js";
 import thoughtsRouter from "./routes/thoughts.js";
 import authRouter from "./routes/auth.js";
 import userRouter from "./routes/user.js";
@@ -18,13 +19,13 @@ app.use(darkmodeRouter);
 app.use(settingsRouter);
 app.use(uploadAvatarRouter);
 
-app.use(errorHandler);
-
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
-    message: "Acorn Lab API is running"
+    message: "Acorn Lab API is running",
   });
 });
+
+app.use(errorHandler);
 
 export default app;
