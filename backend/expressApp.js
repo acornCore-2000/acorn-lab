@@ -11,7 +11,7 @@ const app = express();
 app.use(
   cors({
     origin: [
-      "https://acorn-lab-frontend.vercel.app",
+      "https://acorn-lab-frontend-383z42dox-anapplebeing-5578.vercel.app",
       process.env.FRONTEND_URL,
     ].filter(Boolean),
     credentials: true,
