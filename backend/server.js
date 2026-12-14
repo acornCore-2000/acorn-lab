@@ -26,6 +26,4 @@ const port = 5000;
 initializeSocket(server);
 
 
-server.listen(port, () => {
-  console.log(`server is running on port ${port}`);
-});
+export default app;
