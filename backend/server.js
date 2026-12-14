@@ -1,6 +1,6 @@
 
 import express from "express";
-import { app } from "./app.js";
+import { app } from "./expressApp.js";
 
 import errorHandler from "./middleware/errorHandler.js";
 import thoughtsRouter from "./routes/thoughts.js";
