@@ -1,4 +1,3 @@
-
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -7,6 +6,8 @@ import { Pool } from "pg";
 import helmet from "helmet";
 
 const app = express();
+
+app.set("trust proxy", 1);
 
 app.use(
   cors({
