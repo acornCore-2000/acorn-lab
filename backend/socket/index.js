@@ -5,7 +5,7 @@ let io;
 export function initializeSocket(server) {
   io = new Server(server, {
     cors: {
-      origin: "http://localhost:5173",
+      origin: "https://acorn-lab-frontend.vercel.app",
       credentials: true,
     },
   });
