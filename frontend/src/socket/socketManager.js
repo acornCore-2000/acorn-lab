@@ -3,6 +3,7 @@ import { io } from "socket.io-client";
 let socket = null;
 
 export function connectSocket() {
+  if (import.meta.env.VITE_USE_SOCKET !== "true") return null;
   if (socket) return socket;
 
   socket = io(import.meta.env.VITE_API_URL, {
