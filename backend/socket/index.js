@@ -53,7 +53,12 @@ export function initializeSocket(server) {
 
 export function getIO() {
   if (!io) {
-    throw new Error("Socket.io has not been initialized.");
+    return {
+      emit() {},
+      to() {
+        return { emit() {} };
+      },
+    };
   }
 
   return io;
