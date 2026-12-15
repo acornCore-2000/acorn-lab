@@ -11,6 +11,24 @@ function Comments() {
   const [comments, setComments] = useState([]);
   const { postId } = useParams();
 
+  async function refreshComments() {
+    try {
+      const response = await api.get(`/api/${postId}/fetch-comments`);
+      setComments(response.data);
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (document.hidden) return;
+      refreshComments();
+    }, 5000);
+
+    return () => clearInterval(timer);
+  }, [postId]);
+
   useEffect(() => {
     async function fetchComments() {
       try {
@@ -66,6 +84,7 @@ function Comments() {
       await api.post(`/api/post/${postId}/add-comment`, {
         comment: comment,
       });
+      await refreshComments();
     } catch (error) {
       console.error(error);
       alert(error.response?.data?.message);
@@ -75,6 +94,7 @@ function Comments() {
   async function handleDeletion(id) {
     try {
       await api.delete(`/api/${postId}/comments/${id}/delete`);
+      await refreshComments();
     } catch (error) {
       console.error(error);
     }
@@ -88,6 +108,7 @@ function Comments() {
           newComment: newComment,
         },
       );
+      await refreshComments();
     } catch (error) {
       console.error(error);
     }
@@ -98,6 +119,7 @@ function Comments() {
       const response = await api.post(
         `/api/thought/${postId}/comment/${id}/likes`,
       );
+      await refreshComments();
     } catch (error) {
       console.error(error);
     }
