@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import Comment from "../components/Comment";
 import CommentInput from "../components/CommentInput.jsx";
 import api from "../axiosConfig.js";
-import styles from "./Comments.module.css";
+import styles from "./Comment.module.css";
 import Header from "../components/Header.jsx";
 import { getSocket } from "../socket/socketManager.js";
 
