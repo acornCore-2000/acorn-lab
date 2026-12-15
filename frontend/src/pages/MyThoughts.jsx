@@ -100,7 +100,7 @@ function MyThoughts() {
           {thoughts
             .filter((item) => item.username)
             .map((item) => {
-              if (item.user_id === user.id) {
+              if (item.user_id === user.id || item.username === user.username) {
                 return (
                   <Thought
                     key={item.thought_id}
