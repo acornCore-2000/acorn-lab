@@ -20,7 +20,7 @@ function MyThoughts() {
         const fetchData = await api.get("/api/fetch-thoughts");
         const currentUser = await api.get("/api/me");
         setThoughts(fetchData.data);
-        setUser(currentUser.data);
+        setUser(currentUser.data.userInfo);
       } catch (error) {
         console.error(error);
       }
@@ -100,7 +100,7 @@ function MyThoughts() {
           {thoughts
             .filter((item) => item.username)
             .map((item) => {
-              if (item.username === user.username) {
+              if (item.user_id === user.id) {
                 return (
                   <Thought
                     key={item.thought_id}
