@@ -10,6 +10,12 @@ const router = Router();
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID); //google OAuth
 const usernameRegex = /^[a-zA-Z0-9_]{6,20}$/;
 
+const cookieOptions = {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+};
+
 function checkAuth(req, res, next) {
   const token = req.cookies.accessToken;
 
@@ -38,8 +44,8 @@ router.post("/api/logout", async (req, res, next) => {
       "DELETE FROM refresh_tokens WHERE jti= $1",
       [payload.jti],
     );
-    res.clearCookie("refreshToken");
-    res.clearCookie("accessToken");
+    res.clearCookie("refreshToken", cookieOptions);
+    res.clearCookie("accessToken", cookieOptions);
 
     res.json({ message: "logged out" });
   } catch (error) {
@@ -86,15 +92,11 @@ router.post("/api/sign-up", async (req, res, next) => {
       );
 
       res.cookie("accessToken", accessToken, {
-        httpOnly: true,
-        secure: false,
-        sameSite: "lax",
+        ...cookieOptions,
         maxAge: 1000 * 60 * 15,
       });
       res.cookie("refreshToken", refreshToken, {
-        httpOnly: true,
-        secure: false,
-        sameSite: "lax",
+        ...cookieOptions,
         maxAge: 1000 * 60 * 60 * 30,
       });
 
@@ -157,16 +159,12 @@ if (!refreshToken) {
   );
 
   res.cookie("accessToken", newAccessToken, {
-    httpOnly: true,
-    secure: false,
-    sameSite: "lax",
+    ...cookieOptions,
     maxAge: 1000 * 60 * 15,
   });
 
   res.cookie("refreshToken", newRefreshToken, {
-    httpOnly: true,
-    secure: false,
-    sameSite: "lax",
+    ...cookieOptions,
     maxAge: 1000 * 60 * 60 * 24 * 30,
   });
   res.sendStatus(200);
@@ -226,20 +224,16 @@ router.post("/api/login", rateLimiter, async (req, res, next) => {
     );
 
     res.cookie("accessToken", accessToken, {
-      httpOnly: true,
-      secure: false,
-      sameSite: "lax",
+      ...cookieOptions,
       maxAge: 1000 * 60 * 15,
     });
 
     res.cookie("refreshToken", refreshToken, {
-      httpOnly: true,
-      secure: false,
-      sameSite: "lax",
+      ...cookieOptions,
       maxAge: 1000 * 60 * 60 * 24 * 30,
     });
 
-    res.json({ user: { id: user.id, username: user.username }, cookies:{accessToken: accessToken, refreshToken:refreshToken} });
+    res.json({ user: { id: user.id, username: user.username } });
   }  catch (error) {
     next(error);
   }
@@ -297,16 +291,12 @@ router.post("/api/google-login", async (req, res, next) => {
     );
 
     res.cookie("accessToken", accessToken, {
-      httpOnly: true,
-      secure: false,
-      sameSite: "lax",
+      ...cookieOptions,
       maxAge: 1000 * 60 * 15,
     });
 
     res.cookie("refreshToken", refreshToken, {
-      httpOnly: true,
-      secure: false,
-      sameSite: "lax",
+      ...cookieOptions,
       maxAge: 1000 * 60 * 60 * 24 * 30,
     });
 
