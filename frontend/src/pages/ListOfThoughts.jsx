@@ -11,6 +11,24 @@ function ListOfThoughts() {
   const [thoughts, setThoughts] = useState([]);
   const [user, setUser] = useState(null);
 
+  async function refreshThoughts() {
+    try {
+      const response = await api.get("/api/fetch-thoughts");
+      setThoughts(response.data);
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (document.hidden) return;
+      refreshThoughts();
+    }, 5000);
+
+    return () => clearInterval(timer);
+  }, []);
+
   useEffect(() => {
     async function fetchData() {
       try {
@@ -80,6 +98,7 @@ function ListOfThoughts() {
         post: newthought.post,
         username: user.username,
       });
+      await refreshThoughts();
     } catch (error) {
       console.log(error);
       alert(error.response?.data?.message);
@@ -89,6 +108,7 @@ function ListOfThoughts() {
   async function deleteThought(id) {
     try {
       await api.delete(`/api/thoughts/${id}/clear`);
+      await refreshThoughts();
     } catch (error) {
       console.error(error);
     }
@@ -99,6 +119,7 @@ function ListOfThoughts() {
       const response = await api.put(`/api/thoughts/${id}/edit`, {
         post: editPost,
       });
+      await refreshThoughts();
     } catch (error) {
       console.error(error);
     }
@@ -108,6 +129,7 @@ function ListOfThoughts() {
     try {
       const response = await api.post(`/api/thought/${id}/like`
        );
+      await refreshThoughts();
     } catch (error) {
       console.error(error);
     }
