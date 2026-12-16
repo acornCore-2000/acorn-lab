@@ -5,204 +5,110 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-A full-stack social platform built with React, Express, PostgreSQL, and modern security practices.
+A full-stack social platform for sharing thoughts and discussing them through live comments, built with React, Express, PostgreSQL, and Socket.IO.
 
-## Overview
+## Live demo
 
-Acorn Lab is a secure full-stack social platform that allows users to create, manage, and discuss thoughts in real time.
-
-The project was built to demonstrate modern full-stack development practices, including secure JWT authentication, refresh token rotation, real-time communication with Socket.IO, cloud file storage using AWS S3, and scalable PostgreSQL-based architecture.
-
-Its primary goal is to showcase production-oriented backend design rather than simply implementing a CRUD application.
+- **Web app:** [acorn-lab-frontend.vercel.app](https://acorn-lab-frontend.vercel.app)
+- **API:** [acorn-lab-backend.vercel.app](https://acorn-lab-backend.vercel.app)
 
 ## Features
 
-- Secure user authentication and authorization
-- JWT access token and refresh token authentication
-- Refresh token rotation with secure database storage
-- HTTP-only cookie-based authentication
-- Secure password hashing using bcrypt
-- Protected API routes
-- User profile management
-- Avatar upload with AWS S3
-- Real-time comments powered by Socket.IO
-- PostgreSQL relational database
-- Dark mode support
-- Rate limiting against brute-force attacks
-- Security middleware with Helmet
-- Input validation and secure backend architecture
+- JWT access and refresh tokens with token rotation and HTTP-only cookies.
+- Sign up, sign in, profile management, and protected routes.
+- Create and browse thoughts, including filtering thoughts by their author.
+- Real-time comments with emoji support and automatic comment refresh.
+- Avatar uploads through S3-compatible object storage.
+- PostgreSQL persistence, password hashing, rate limiting, Helmet, and input validation.
+- Dark mode and Google authentication support.
 
-## Tech Stack
+## Tech stack
 
-### Frontend
+**Frontend:** React, Vite, JavaScript, CSS Modules, Axios, React Router, Socket.IO client  
+**Backend:** Node.js, Express, PostgreSQL, Socket.IO  
+**Storage and auth:** S3-compatible storage, JWT, bcrypt, Google OAuth
 
-- React
-- Vite
-- JavaScript
-- CSS Modules
-- Axios
-- React Router
-- Lucide React
-
-### Backend
-
-- Node.js
-- Express
-- PostgreSQL
-- Socket.IO
-
-### Security
-
-- JWT authentication
-- HTTP-only cookies
-- bcrypt password hashing
-- Helmet security middleware
-- Express Rate Limit
-
-## Architecture
-
-```text
-                React + Vite
-                      │
-                  Axios API
-                      │
-               Express Backend
-          ┌───────────┴───────────┐
-          │                       │
-     PostgreSQL              Socket.IO
-          │                       │
-     User Data             Real-time Events
-          │
-        AWS S3
-     Avatar Storage
-```
-
-## Installation
+## Getting started
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 18+ and npm
 - PostgreSQL
+- Credentials for any integrations you plan to use (Google OAuth, S3-compatible storage, and MailerSend)
 
-### Clone the repository
+### Clone and install
 
 ```bash
 git clone https://github.com/acornCore-2000/acorn-lab.git
 cd acorn-lab
-```
 
-### Install frontend dependencies
-
-```bash
-cd frontend
-npm ci
-cd ..
-```
-
-### Install backend dependencies
-
-```bash
 cd backend
-npm install
-cd ..
+npm ci
+cp .env.example .env
+cd ../frontend
+npm ci
+cp .env.example .env
 ```
 
-### Configure PostgreSQL
+### Configure the database and backend
 
-1. Create a PostgreSQL database in pgAdmin.
-
-2. Copy the backend environment file:
-
-```bash
-cp backend/.env.example backend/.env
-```
-
-3. Update `backend/.env` with your database and service credentials:
-
-```env
-DB_USER=postgres
-DB_PASSWORD=YOUR_PASSWORD
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=YOUR_DATABASE_NAME
-
-JWT_ACCESS_SECRET=YOUR_ACCESS_SECRET
-JWT_REFRESH_SECRET=YOUR_REFRESH_SECRET
-
-S3_BUCKET_NAME=YOUR_S3_BUCKET
-S3_ENDPOINT=YOUR_S3_ENDPOINT
-S3_ACCESS_KEY=YOUR_S3_ACCESS_KEY
-S3_SECRET_KEY=YOUR_S3_SECRET_KEY
-
-MAILERSEND_API_KEY=YOUR_MAILERSEND_API_KEY
-GOOGLE_CLIENT_ID=YOUR_GOOGLE_CLIENT_ID
-GOOGLE_CLIENT_SECRET=YOUR_GOOGLE_CLIENT_SECRET
-```
-
-4. Apply the database schema from the project root:
+Create a PostgreSQL database, then apply the schema from the repository root:
 
 ```bash
 psql -U postgres -d YOUR_DATABASE_NAME -f backend/db/schema.sql
 ```
 
-### Configure frontend environment variables
+Set the backend values in `backend/.env`, including the connection string required by the database pool:
 
-```bash
-cp frontend/.env.example frontend/.env
+```env
+DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/YOUR_DATABASE_NAME
+JWT_ACCESS_SECRET=YOUR_ACCESS_SECRET
+JWT_REFRESH_SECRET=YOUR_REFRESH_SECRET
+S3_BUCKET_NAME=YOUR_S3_BUCKET
+S3_ENDPOINT=YOUR_S3_ENDPOINT
+S3_ACCESS_KEY=YOUR_S3_ACCESS_KEY
+S3_SECRET_KEY=YOUR_S3_SECRET_KEY
+MAILERSEND_API_KEY=YOUR_MAILERSEND_API_KEY
+GOOGLE_CLIENT_ID=YOUR_GOOGLE_CLIENT_ID
+GOOGLE_CLIENT_SECRET=YOUR_GOOGLE_CLIENT_SECRET
 ```
 
-Update `frontend/.env`:
+Keep the other backend settings from `.env.example` and provide real integration credentials for features you use. Never commit `.env` files.
+
+### Configure the frontend and run
+
+Set `frontend/.env` to use your local API and Google OAuth client ID:
 
 ```env
 VITE_API_URL=http://localhost:5000
 VITE_GOOGLE_CLIENT_ID=YOUR_GOOGLE_CLIENT_ID
 ```
 
-### Run the application
+Start the backend and frontend in separate terminals:
 
-Start the frontend:
+```bash
+cd backend
+npm run dev
+```
 
 ```bash
 cd frontend
 npm run dev
 ```
 
-Open a new terminal and start the backend:
-
-```bash
-cd backend
-npm run start
-```
+Vite prints the local frontend URL (usually `http://localhost:5173`); the backend listens on port `5000`.
 
 ## Screenshots
 
 <p align="center">
-  <a href="screenshots/posts.png">
-    <img src="screenshots/posts.png" alt="Posts page" width="140" height="280">
-  </a>
-  <a href="screenshots/profile.png">
-    <img src="screenshots/profile.png" alt="User profile page" width="140" height="280">
-  </a>
-  <a href="screenshots/comment-section.png">
-    <img src="screenshots/comment-section.png" alt="Comments section" width="140" height="280">
-  </a>
-  <a href="screenshots/login-page.png">
-    <img src="screenshots/login-page.png" alt="Login page" width="140" height="280">
-  </a>
-  <a href="screenshots/mobile-view.png">
-    <img src="screenshots/mobile-view.png" alt="Mobile view" width="140" height="280">
-  </a>
+  <a href="screenshots/posts.png"><img src="screenshots/posts.png" alt="Posts page" width="140" height="280"></a>
+  <a href="screenshots/profile.png"><img src="screenshots/profile.png" alt="User profile page" width="140" height="280"></a>
+  <a href="screenshots/comment-section.png"><img src="screenshots/comment-section.png" alt="Comments section" width="140" height="280"></a>
+  <a href="screenshots/login-page.png"><img src="screenshots/login-page.png" alt="Login page" width="140" height="280"></a>
+  <a href="screenshots/mobile-view.png"><img src="screenshots/mobile-view.png" alt="Mobile view" width="140" height="280"></a>
 </p>
 
-<p align="center">
-  Click an image to view it in full size.
-</p>
-
-## Future Improvements
-
-- More advanced user interactions
-- Improved testing coverage
-- Additional performance optimizations
+<p align="center">Click an image to view it in full size.</p>
 
 ## License
 
